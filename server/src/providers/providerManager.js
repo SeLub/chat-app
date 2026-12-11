@@ -1,4 +1,4 @@
-// src/providers/providerManager.js
+// server/src/providers/providerManager.js
 // Единая точка доступа к провайдерам.
 
 import config from '../config/providers.js';

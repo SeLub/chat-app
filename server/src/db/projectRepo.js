@@ -1,4 +1,4 @@
-// src/db/projectRepo.js — ТЗ Project mode A (§3.3): репозиторий проектов.
+// server/src/db/projectRepo.js — ТЗ Project mode A (§3.3): репозиторий проектов.
 //
 // Таблица projects существует с Фазы 0 (watch_enabled / last_indexed / total_files /
 // total_chunks — НЕ используются в этом ТЗ, future: RAG / git).

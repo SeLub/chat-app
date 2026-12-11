@@ -1,4 +1,4 @@
-// src/services/contextBuilder.js
+// server/src/services/contextBuilder.js
 import { getDb } from '../db/init.js';
 import fs from 'fs';
 import { resolveAttachmentPath, getMaxReferenceFileSize } from '../config/paths.js';

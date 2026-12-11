@@ -1,4 +1,4 @@
-// src/services/sessionService.js
+// server/src/services/sessionService.js
 import * as sessionRepo from '../db/sessionRepo.js';
 import * as messageRepo from '../db/messageRepo.js';
 import * as attachmentRepo from '../db/attachmentRepo.js';

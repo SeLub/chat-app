@@ -1,4 +1,4 @@
-// src/db/attachmentRepo.js
+// server/src/db/attachmentRepo.js
 import { getDb } from './init.js';
 import crypto from 'crypto';
 import fs from 'fs/promises';

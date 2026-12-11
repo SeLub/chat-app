@@ -1,4 +1,4 @@
-// src/db/init.js
+// server/src/db/init.js
 import Database from 'better-sqlite3';
 import path from 'path';
 import fs from 'fs';

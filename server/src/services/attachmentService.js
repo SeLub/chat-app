@@ -1,4 +1,4 @@
-// src/services/attachmentService.js
+// server/src/services/attachmentService.js
 import sharp from 'sharp';
 import crypto from 'crypto';
 import path from 'path';

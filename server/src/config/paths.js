@@ -1,4 +1,4 @@
-// src/config/paths.js — резолв физических путей вложений (S.1 плана context-data-storage).
+// server/src/config/paths.js — резолв физических путей вложений (S.1 плана context-data-storage).
 //
 // DATA_DIR — базовая директория app-managed файлов (server/data/): там живут
 // clipboard-изображения (data/uploads) и SQLite (data/chat.db). Резолв от

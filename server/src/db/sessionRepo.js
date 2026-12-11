@@ -1,4 +1,4 @@
-// src/db/sessionRepo.js
+// server/src/db/sessionRepo.js
 import { getDb } from './init.js';
 import crypto from 'crypto';
 

@@ -1,4 +1,4 @@
-// src/utils/docExtract.js — BACKLOG #6: восстановление извлечения текста из документов.
+// server/src/utils/docExtract.js — BACKLOG #6: восстановление извлечения текста из документов.
 //
 // История: fileService.processDocument (pdfjs-dist / word-extractor / xlsx — честный
 // текст в промпт) демонтирован в PR #16 вместе с инлайн-документами; переезд на

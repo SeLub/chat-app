@@ -1,4 +1,4 @@
-// src/controllers/chatController.js
+// server/src/controllers/chatController.js
 //
 // ТЗ «один system, [Материалы] / [Ранее] / [Вопрос]»: промпт строит
 // buildLLMContext (contextBuilder.js) — РОВНО один system (sysprompt) +

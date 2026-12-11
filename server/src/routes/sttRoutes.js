@@ -1,4 +1,4 @@
-// src/routes/sttRoutes.js
+// server/src/routes/sttRoutes.js
 import { Router } from 'express';
 import { transcribeHandler } from '../controllers/sttController.js';
 import { upload } from '../middleware/uploadMiddleware.js'; // Используем твой существующий middleware

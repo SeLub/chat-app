@@ -1,4 +1,4 @@
-// src/routes/chatRoutes.js
+// server/src/routes/chatRoutes.js
 import { Router } from 'express';
 import multer from 'multer';
 import fs from 'fs';

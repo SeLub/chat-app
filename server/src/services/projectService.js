@@ -1,4 +1,4 @@
-// src/services/projectService.js — ТЗ Project mode A (вариант A: plain fs.readFile).
+// server/src/services/projectService.js — ТЗ Project mode A (вариант A: plain fs.readFile).
 //
 // Scope: регистрация проекта (внутри CONTEXT_BASE_DIR), browse файлов,
 // attach reference-файлов (не копируются — только строки реестра attachments),

@@ -1,4 +1,4 @@
-// src/config/env.js — загрузка .env независимо от cwd (фикс после R.2).
+// server/src/config/env.js — загрузка .env независимо от cwd (фикс после R.2).
 //
 // Проблема: `import 'dotenv/config'` в server.js искал .env от process.cwd().
 // До R.2 cwd был корнем репо (там и жил .env владельца). После переезда бэкенда

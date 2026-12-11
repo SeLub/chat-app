@@ -1,4 +1,4 @@
-// src/controllers/projectController.js — ТЗ Project mode A (§3.3–3.5, §10.7–10.8).
+// server/src/controllers/projectController.js — ТЗ Project mode A (§3.3–3.5, §10.7–10.8).
 //
 // Тонкий слой: projectService возвращает { status, body } — контроллер маппит
 // на res. Все проверки (CONTEXT_BASE_DIR, traversal, идемпотентность, лимиты)

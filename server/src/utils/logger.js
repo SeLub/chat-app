@@ -1,4 +1,4 @@
-// src/utils/logger.js
+// server/src/utils/logger.js
 // Единый логгер с модульной привязкой, цветами и гибким форматированием
 
 const LOG_LEVELS = { debug: 0, info: 1, warn: 2, error: 3 };

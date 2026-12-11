@@ -1,4 +1,4 @@
-// src/middleware/errorHandler.js
+// server/src/middleware/errorHandler.js
 import { createLogger } from '../utils/logger.js';
 const log = createLogger('ErrorHandler');
 

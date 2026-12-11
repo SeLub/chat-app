@@ -1,4 +1,4 @@
-// src/controllers/sttController.js
+// server/src/controllers/sttController.js
 import { createLogger } from '../utils/logger.js';
 import FormData from 'form-data';
 import fetch from 'node-fetch'; // Убедись, что node-fetch установлен, или используй встроенный fetch в Node 18+
