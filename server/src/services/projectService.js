@@ -138,7 +138,7 @@ export function listProjectFiles(projectId, filter = '') {
     }
 
     const total = relPaths.length;
-    const LIMIT = 500;
+    const LIMIT = 2000;
     const files = relPaths.slice(0, LIMIT).map((rel) => {
         const abs = path.join(absDir, rel);
         let size = 0;
