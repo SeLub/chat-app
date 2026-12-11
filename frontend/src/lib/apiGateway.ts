@@ -379,9 +379,10 @@ export const projectsApi = {
     const qs = filter ? `?filter=${encodeURIComponent(filter)}` : '';
     return request<ProjectFilesResponse>('GET', `/api/projects/${projectId}/files${qs}`);
   },
-  /** Верхние директории проекта (плашки BrowseDialog) */
-  listTopLevelDirs(projectId: string) {
-    return request<{ dirs: string[] }>('GET', `/api/projects/${projectId}/top-level-dirs`);
+  /** Верхние директории проекта (плашки BrowseDialog); parent — подпапки выбранной папки 1-го уровня */
+  listTopLevelDirs(projectId: string, parent: string | null = null) {
+    const qs = parent ? `?parent=${encodeURIComponent(parent)}` : '';
+    return request<{ dirs: string[] }>('GET', `/api/projects/${projectId}/top-level-dirs${qs}`);
   },
   /** Attach reference-файлов (идемпотентно по session_id + file_path) */
   attach(projectId: string, sessionId: string, relativePaths: string[]) {

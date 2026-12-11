@@ -766,3 +766,24 @@
 **Тесты.** Бэкенд: 3 новых (integration) — все зелёные. Фронтенд: 6 (browse-dialog: chips, filter, All, persist, restore, empty dirs) + 2 (chat-area: paperclip visible/hidden) + 2 (project-panel: 404 cache, reset on stream) = 10 новых. Итого фронтенд: 201/201. TypeScript build — 0 ошибок.
 
 **Статус:** коммит на `develop`.
+
+## 2026-12-11 — BrowseDialog: плашки подпапок второго уровня
+
+**ТЗ:** `docs/plans/second-level-file-path.md`.
+
+**Что сделано (бэкенд):**
+- `projectService.js`: `listTopLevelDirs(projectId, parent = null)` — optional `parent` (traversal-check: `..`/абсолютные пути → 400 `Path traversal detected`; несуществующая папка → 400 `Parent directory not found`); `targetDir` = дети `parent` при заданном, иначе как раньше; `IGNORED_DIRS` + сортировка переиспользованы.
+- `projectController.js`: `listTopLevelDirsHandler` — извлечение `req.query.parent` (строка, не пустая → передать; иначе `null`).
+- `projectRoutes.js` — не менялся (query-параметр проходит через `req.query`).
+- Тесты: 5 новых кейсов в `projectRoutes.topLevelDirs.test.js` (`?parent=server` → 200 subdirs + node_modules игнор, traversal → 400, nonexistent → 400, пустой `parent=` → 1-й уровень, `server/` не существует → 400).
+
+**Что сделано (фронтенд):**
+- `apiGateway.ts`: `projectsApi.listTopLevelDirs(projectId, parent = null)` — query `?parent=...` (обратная совместимость: без `parent` → 1-й уровень).
+- `browse-dialog.tsx`: `subDirs` + `selectedSubDirs` state; `useEffect` на `selectedDirs` (загрузка подпапок только при ровно одной папке 1-го уровня, race-safe `cancelled` flag, сброс `selectedSubDirs` при смене); `toggleSubDir` / `selectAllSubDirs`; двухуровневый `visibleFiles` filter; рендер плашек 2-го уровня после Filter (тот же стиль, что 1-й); обновлённый counter («в N папках, в M подпапках»).
+- Тесты: 8 новых кейсов в `browse-dialog.test.tsx` (§5.2: скрытие при 0/>1, загрузка при 1, смена 1-го уровня + сброс, фильтрация по подпапке, «All» 2-го уровня, ошибка загрузки → fallback, пустые subDirs).
+
+**Документация:** README — строка про `top-level-dirs?parent=` + two-level chips.
+
+**Тесты.** Бэкенд: 8/8 в suite topLevelDirs зелёные. Фронтенд: 14/14 browse-dialog зелёные. TypeScript build — 0 ошибок.
+
+**Статус:** ветка `feat/browse-dialog-second-level`.

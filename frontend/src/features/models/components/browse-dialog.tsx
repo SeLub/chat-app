@@ -37,6 +37,9 @@ export function BrowseDialog({ open, onOpenChange, onAttach }: BrowseDialogProps
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [dirs, setDirs] = useState<string[]>([]);
   const [selectedDirs, setSelectedDirs] = useState<Set<string>>(new Set());
+  // ТЗ second-level-file-path §4.2: подпапки выбранной папки 1-го уровня
+  const [subDirs, setSubDirs] = useState<string[]>([]);
+  const [selectedSubDirs, setSelectedSubDirs] = useState<Set<string>>(new Set());
 
   // Debounced search (паттерн LoadModal)
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -81,6 +84,34 @@ export function BrowseDialog({ open, onOpenChange, onAttach }: BrowseDialogProps
     localStorage.setItem(`browse_dirs_${currentProjectId}`, JSON.stringify([...selectedDirs]));
   }, [selectedDirs, currentProjectId]);
 
+  // ТЗ second-level-file-path §4.2: загрузка подпапок при выборе РОВНО одной папки 1-го уровня.
+  // >1 или 0 → 2-й уровень скрыт; смена selectedDirs → сброс selectedSubDirs (race-safe).
+  useEffect(() => {
+    if (!open) return;
+    if (selectedDirs.size !== 1 || !currentProjectId) {
+      setSubDirs([]);
+      setSelectedSubDirs(new Set());
+      return;
+    }
+    const topDir = [...selectedDirs][0];
+    let cancelled = false;
+    apiGateway.projects
+      .listTopLevelDirs(currentProjectId, topDir)
+      .then((res) => {
+        if (cancelled) return;
+        setSubDirs(res?.dirs ?? []);
+        setSelectedSubDirs(new Set());
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setSubDirs([]);
+        setSelectedSubDirs(new Set());
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, selectedDirs, currentProjectId]);
+
   const toggle = (path: string) => {
     setSelected((prev) => {
       const next = new Set(prev);
@@ -101,11 +132,28 @@ export function BrowseDialog({ open, onOpenChange, onAttach }: BrowseDialogProps
 
   const selectAllDirs = () => setSelectedDirs(new Set());
 
-  // Клиентский фильтр: по выбранным директориям (если есть)
+  // ТЗ second-level-file-path §4.2: переключение/сброс подпапок 2-го уровня
+  const toggleSubDir = (dir: string) => {
+    setSelectedSubDirs((prev) => {
+      const next = new Set(prev);
+      if (next.has(dir)) next.delete(dir);
+      else next.add(dir);
+      return next;
+    });
+  };
+
+  const selectAllSubDirs = () => setSelectedSubDirs(new Set());
+
+  // Клиентский фильтр: 1-й уровень + 2-й уровень (ТЗ second-level-file-path §4.2)
   const visibleFiles = browseFiles.filter((f) => {
     if (selectedDirs.size > 0) {
       const topDir = f.path.split('/')[0];
       if (!selectedDirs.has(topDir)) return false;
+    }
+    if (selectedSubDirs.size > 0) {
+      const parts = f.path.split('/');
+      if (parts.length < 2) return false;
+      if (!selectedSubDirs.has(parts[1])) return false;
     }
     return true;
   });
@@ -164,6 +212,40 @@ export function BrowseDialog({ open, onOpenChange, onAttach }: BrowseDialogProps
           />
         </div>
 
+        {/* Плашки 2-го уровня (ТЗ second-level-file-path §4.3): подпапки выбранной папки 1-го уровня */}
+        {subDirs.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mt-2 mb-2">
+            <button
+              type="button"
+              onClick={selectAllSubDirs}
+              className={cn(
+                'px-2.5 py-1 rounded-md text-xs font-medium border transition-colors',
+                selectedSubDirs.size === 0
+                  ? 'bg-primary/15 border-primary/40 text-primary'
+                  : 'border-border text-muted-foreground hover:bg-accent',
+              )}
+            >
+              All
+            </button>
+            {subDirs.map((d) => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => toggleSubDir(d)}
+                className={cn(
+                  'px-2.5 py-1 rounded-md text-xs font-medium border transition-colors',
+                  selectedSubDirs.has(d)
+                    ? 'bg-primary/15 border-primary/40 text-primary'
+                    : 'border-border text-muted-foreground hover:bg-accent',
+                )}
+                aria-pressed={selectedSubDirs.has(d)}
+              >
+                {d}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="flex-1 min-h-0 overflow-y-auto rounded-md border border-border divide-y divide-border">
           {isLoading && browseFiles.length === 0 && (
             <div className="flex items-center justify-center py-8 text-muted-foreground">
@@ -208,7 +290,7 @@ export function BrowseDialog({ open, onOpenChange, onAttach }: BrowseDialogProps
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">
             {visibleFiles.length} files{selected.size > 0 ? `, selected: ${selected.size}` : ''}
-            {selectedDirs.size > 0 ? ` (в ${selectedDirs.size} папк${selectedDirs.size === 1 ? 'е' : 'ах'})` : ''}
+            {selectedDirs.size > 0 && ` (в ${selectedDirs.size} папк${selectedDirs.size === 1 ? 'е' : 'ах'}${selectedSubDirs.size > 0 ? `, в ${selectedSubDirs.size} подпапк${selectedSubDirs.size === 1 ? 'е' : 'ах'}` : ''})`}
           </span>
           <Button
             size="sm"
