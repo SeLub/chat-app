@@ -329,6 +329,7 @@ STT-related variables (optional, defaults shown): `WHISPER_USER_URL=http://127.0
 * `POST /api/projects` — register (or find, idempotent by `path`) a project `{ sessionId, relativePath }`.
 * `GET /api/projects/:id` — project info.
 * `GET /api/projects/:id/files?filter=<substring>` — recursive file list for the browser.
+* `GET /api/projects/:id/top-level-dirs?parent=<dir>` — top-level project directories for BrowseDialog two-level directory chips (top-level + subdirectories of the selected top-level folder) for quick filtering; optional `parent` returns subdirectories of that folder (traversal-checked).
 * `POST /api/projects/:id/attach` — attach reference files `{ sessionId, relativePaths }`.
 
 ### Chat

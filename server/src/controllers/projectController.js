@@ -75,7 +75,10 @@ export function sessionAttachmentsHandler(req, res) {
 
 export function listTopLevelDirsHandler(req, res) {
     try {
-        const { status, body } = projectService.listTopLevelDirs(req.params.id);
+        const parent = typeof req.query.parent === 'string' && req.query.parent !== ''
+            ? req.query.parent
+            : null;
+        const { status, body } = projectService.listTopLevelDirs(req.params.id, parent);
         return res.status(status).json(body);
     } catch (error) {
         console.error('Error in GET /api/projects/:id/top-level-dirs:', error);
