@@ -1,3 +1,4 @@
+// frontend/src/types/index.ts
 export type ProviderName = 'ollama' | 'llama_cpp';
 
 export interface ProviderInfo {

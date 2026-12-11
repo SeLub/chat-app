@@ -1,3 +1,4 @@
+// frontend/src/components/chat/CodeBlock.tsx
 import { useState, useEffect, type ReactNode } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { getLanguageFromClassName, isMermaid } from '@/lib/utils';

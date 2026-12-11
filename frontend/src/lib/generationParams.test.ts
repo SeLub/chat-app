@@ -1,3 +1,4 @@
+// frontend/src/lib/generationParams.test.ts
 import { describe, it, expect } from 'vitest';
 import {
   GENERATION_PARAM_SPECS,

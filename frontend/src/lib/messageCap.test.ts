@@ -1,3 +1,4 @@
+// frontend/src/lib/messageCap.test.ts
 import { describe, it, expect } from 'vitest';
 import {
   MAX_MESSAGE_CHARS,

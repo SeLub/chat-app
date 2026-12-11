@@ -1,3 +1,4 @@
+// frontend/src/lib/utils.test.ts
 import { describe, it, expect } from 'vitest';
 import { formatSize, getLanguageFromClassName, isGroupOpen, isMermaid, shortModel } from './utils';
 

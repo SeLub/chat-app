@@ -1,3 +1,4 @@
+// frontend/src/stores/sessionStore.ts
 import { create } from 'zustand';
 import type { ChatMessage, ResponseMetrics, SessionMode, StreamEvent } from '@/types';
 import { apiGateway, ApiError } from '@/lib/apiGateway';

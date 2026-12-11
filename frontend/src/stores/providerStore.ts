@@ -1,3 +1,4 @@
+// frontend/src/stores/providerStore.ts
 import { create } from 'zustand';
 import type { ProviderInfo, ModelInfo, ProviderName } from '@/types';
 import { apiGateway } from '@/lib/apiGateway';

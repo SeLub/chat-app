@@ -1,3 +1,4 @@
+// frontend/src/app/ThemeProvider.tsx
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
 export type Theme = 'leteem' | 'besafe' | 'minimal';

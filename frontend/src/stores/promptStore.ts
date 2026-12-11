@@ -1,3 +1,4 @@
+// frontend/src/stores/promptStore.ts
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { apiGateway } from '@/lib/apiGateway';

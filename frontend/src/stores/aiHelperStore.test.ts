@@ -1,3 +1,4 @@
+// frontend/src/stores/aiHelperStore.test.ts
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const mocked = vi.hoisted(() => ({

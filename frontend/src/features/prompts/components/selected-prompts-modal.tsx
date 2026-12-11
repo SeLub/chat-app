@@ -1,3 +1,4 @@
+// frontend/src/features/prompts/components/selected-prompts-modal.tsx
 import { usePromptStore } from '@/stores/promptStore';
 import {
   Dialog,

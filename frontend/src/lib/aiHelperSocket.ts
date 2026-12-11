@@ -1,3 +1,4 @@
+// frontend/src/lib/aiHelperSocket.ts
 import type { AITranscript } from '@/types';
 
 export interface AiHelperSocketCallbacks {

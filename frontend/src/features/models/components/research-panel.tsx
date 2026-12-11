@@ -1,3 +1,4 @@
+// frontend/src/features/models/components/research-panel.tsx
 import { useRef } from 'react';
 import { Paperclip, FlaskConical } from 'lucide-react';
 import { Button } from '@/components/ui/button';

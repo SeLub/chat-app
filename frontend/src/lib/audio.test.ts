@@ -1,3 +1,4 @@
+// frontend/src/lib/audio.test.ts
 import { describe, it, expect } from 'vitest';
 import { bufferToWave, normalizeTranscript, type WaveBuffer } from './audio';
 

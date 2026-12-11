@@ -1,3 +1,4 @@
+// frontend/src/features/dashboard/components/dashboard.tsx
 import {
   Search,
   Plus,

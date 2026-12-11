@@ -1,3 +1,4 @@
+// frontend/src/lib/stats.test.ts
 import { describe, it, expect } from 'vitest';
 import { computeContextLoadPct, formatSizeGb } from './stats';
 

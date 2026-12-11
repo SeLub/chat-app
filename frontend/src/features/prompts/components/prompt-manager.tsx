@@ -1,3 +1,4 @@
+// frontend/src/features/prompts/components/prompt-manager.tsx
 import {
   Search,
   Plus,

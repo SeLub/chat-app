@@ -1,3 +1,4 @@
+// frontend/src/lib/logger.ts
 const LOG_LEVELS = { debug: 0, info: 1, warn: 2, error: 3 } as const;
 
 function getLevel(): number {

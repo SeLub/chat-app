@@ -1,3 +1,4 @@
+// frontend/src/features/chat/components/last-prompt-modal.test.tsx
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 import { render, screen, waitFor, fireEvent, cleanup } from '@testing-library/react';

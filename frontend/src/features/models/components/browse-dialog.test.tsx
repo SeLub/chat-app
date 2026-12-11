@@ -1,3 +1,4 @@
+// frontend/src/features/models/components/browse-dialog.test.tsx
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';

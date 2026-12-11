@@ -1,3 +1,4 @@
+// frontend/src/features/prompts/components/prompt-form-modal.tsx
 import { useState, useEffect } from 'react';
 import { apiGateway } from '@/lib/apiGateway';
 import { useUIStore } from '@/stores/uiStore';

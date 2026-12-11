@@ -1,3 +1,4 @@
+// frontend/src/shared/components/command-palette.tsx
 import { Search } from 'lucide-react';
 import { useUIStore } from '@/stores/uiStore';
 import { useSessionStore } from '@/stores/sessionStore';

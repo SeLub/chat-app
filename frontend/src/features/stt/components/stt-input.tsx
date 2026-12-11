@@ -1,3 +1,4 @@
+// frontend/src/features/stt/components/stt-input.tsx
 import { Mic, MicOff } from 'lucide-react';
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { sttApi } from '@/lib/apiGateway';

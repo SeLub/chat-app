@@ -1,3 +1,4 @@
+// frontend/src/lib/apiGateway.ts
 import { logger } from './logger';
 import type {
   ChatRequestData,

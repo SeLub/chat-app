@@ -1,3 +1,4 @@
+// frontend/src/lib/chatRender.test.ts
 import { describe, it, expect } from 'vitest';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';

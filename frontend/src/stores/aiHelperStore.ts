@@ -1,3 +1,4 @@
+// frontend/src/stores/aiHelperStore.ts
 import { create } from 'zustand';
 import type { AITranscript } from '@/types';
 import { createAiHelperSocket, type AiHelperSocket } from '@/lib/aiHelperSocket';

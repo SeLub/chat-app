@@ -1,3 +1,4 @@
+// frontend/src/app/App.tsx
 import { useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { useProviderStore } from '@/stores/providerStore';

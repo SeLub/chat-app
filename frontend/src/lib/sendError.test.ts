@@ -1,3 +1,4 @@
+// frontend/src/lib/sendError.test.ts
 import { describe, it, expect } from 'vitest';
 import { ApiError } from './apiGateway';
 import {

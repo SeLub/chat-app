@@ -1,3 +1,4 @@
+// frontend/src/features/sessions/components/save-modal.tsx
 import { Save } from 'lucide-react';
 import { useUIStore } from '@/stores/uiStore';
 import { useSessionStore } from '@/stores/sessionStore';

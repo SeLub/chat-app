@@ -1,3 +1,4 @@
+// frontend/src/features/models/components/settings-panel.tsx
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Settings2 } from 'lucide-react';

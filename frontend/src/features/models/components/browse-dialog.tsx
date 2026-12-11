@@ -1,3 +1,4 @@
+// frontend/src/features/models/components/browse-dialog.tsx
 import { useState, useEffect, useCallback } from 'react';
 import { Loader2, Search, FileCode2, FileText, Paperclip } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';

@@ -1,3 +1,4 @@
+// frontend/src/stores/projectStore.test.ts
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { useProjectStore, extractRelativePath } from './projectStore';
 

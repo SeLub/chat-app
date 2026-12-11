@@ -1,3 +1,4 @@
+// frontend/src/lib/apiGateway.test.ts
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { apiGateway } from './apiGateway';
 

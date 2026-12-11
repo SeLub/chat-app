@@ -1,3 +1,4 @@
+// frontend/src/lib/sendError.ts
 import { ApiError } from './apiGateway';
 // ТЗ adaptive-context-budget (№4): числа капа в баннере (formatChars —
 // детерминированная группировка без Intl)

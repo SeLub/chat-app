@@ -1,3 +1,4 @@
+// frontend/src/lib/audio.ts
 // Minimal structural type so bufferToWave is testable without WebAudio (jsdom).
 export interface WaveBuffer {
   numberOfChannels: number;
