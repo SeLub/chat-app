@@ -1,4 +1,4 @@
-// src/utils/urlUtils.js
+// server/src/utils/urlUtils.js
 // Утилиты для работы с URL
 
 export function extractUrls(text) {

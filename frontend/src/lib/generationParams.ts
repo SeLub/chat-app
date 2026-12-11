@@ -1,3 +1,4 @@
+// frontend/src/lib/generationParams.ts
 // duplicate of server src/utils/generationParams.js — update BOTH places
 // (единого источника нет — паттерн MAX_MESSAGE_CHARS/DEFAULT_SYSPROMPT)
 

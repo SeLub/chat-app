@@ -1,4 +1,4 @@
-// src/ws/aiHelperWs.js
+// server/src/ws/aiHelperWs.js
 import { WebSocketServer } from 'ws';
 import crypto from 'crypto';
 import { createLogger } from '../utils/logger.js';

@@ -1,4 +1,4 @@
-// src/services/webService.js
+// server/src/services/webService.js
 // Извлечение контента с веб-страниц
 
 import fetch from 'node-fetch';

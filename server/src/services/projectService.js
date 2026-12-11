@@ -1,4 +1,4 @@
-// src/services/projectService.js — ТЗ Project mode A (вариант A: plain fs.readFile).
+// server/src/services/projectService.js — ТЗ Project mode A (вариант A: plain fs.readFile).
 //
 // Scope: регистрация проекта (внутри CONTEXT_BASE_DIR), browse файлов,
 // attach reference-файлов (не копируются — только строки реестра attachments),
@@ -138,7 +138,7 @@ export function listProjectFiles(projectId, filter = '') {
     }
 
     const total = relPaths.length;
-    const LIMIT = 500;
+    const LIMIT = 2000;
     const files = relPaths.slice(0, LIMIT).map((rel) => {
         const abs = path.join(absDir, rel);
         let size = 0;
@@ -160,9 +160,13 @@ export function listProjectFiles(projectId, filter = '') {
 /**
  * ТЗ attach-files-for-project-mode §2.1: верхние директории проекта (1 уровень).
  * Для BrowseDialog-плашек: 5–15 папок (server, frontend, docs, …).
+ * ТЗ second-level-file-path §3.2: optional `parent` — непосредственные подпапки
+ * выбранной папки 1-го уровня (traversal-check + существование).
+ * @param {string} projectId
+ * @param {string|null} parent - относительный путь подпапки (null → 1-й уровень)
  * @returns {{ status: number, body: Object }}
  */
-export function listTopLevelDirs(projectId) {
+export function listTopLevelDirs(projectId, parent = null) {
     const project = projectRepo.getProject(projectId);
     if (!project) return { status: 404, body: { error: 'Project not found' } };
 
@@ -174,9 +178,25 @@ export function listTopLevelDirs(projectId) {
         return { status: 400, body: { error: 'Project directory not found' } };
     }
 
+    let targetDir = absDir;
+    if (parent) {
+        const normalizedParent = path.posix.normalize(String(parent).split(path.sep).join('/'));
+        if (normalizedParent.startsWith('../') || normalizedParent === '..' || path.isAbsolute(normalizedParent)) {
+            return { status: 400, body: { error: 'Path traversal detected' } };
+        }
+        const absParentDir = path.resolve(absDir, normalizedParent);
+        if (!absParentDir.startsWith(absDir + path.sep)) {
+            return { status: 400, body: { error: 'Path traversal detected' } };
+        }
+        if (!fs.existsSync(absParentDir) || !fs.statSync(absParentDir).isDirectory()) {
+            return { status: 400, body: { error: 'Parent directory not found' } };
+        }
+        targetDir = absParentDir;
+    }
+
     let entries;
     try {
-        entries = fs.readdirSync(absDir, { withFileTypes: true });
+        entries = fs.readdirSync(targetDir, { withFileTypes: true });
     } catch {
         return { status: 400, body: { error: 'Cannot read project directory' } };
     }

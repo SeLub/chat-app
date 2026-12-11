@@ -1,3 +1,4 @@
+// frontend/src/lib/chatRender.ts
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 import rehypeHighlight from 'rehype-highlight';

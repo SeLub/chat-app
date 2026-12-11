@@ -1,4 +1,4 @@
-// src/providers/BaseProvider.js
+// server/src/providers/BaseProvider.js
 import { createLogger } from '../utils/logger.js';
 const log = createLogger('BaseProvider');
 

@@ -1,4 +1,4 @@
-// src/db/aiHelperRepo.js
+// server/src/db/aiHelperRepo.js
 import { getDb } from './init.js';
 import { createLogger } from '../utils/logger.js';
 

@@ -1,4 +1,4 @@
-// src/routes/configRoutes.js — ТЗ Project mode A (§3.1): GET /api/config.
+// server/src/routes/configRoutes.js — ТЗ Project mode A (§3.1): GET /api/config.
 //
 // Статус CONTEXT_BASE_DIR для фронтенда: !ok → красный баннер + disabled Projects;
 // RESEARCH работает. Проверка на каждый запрос (fs.existsSync дешёвый).

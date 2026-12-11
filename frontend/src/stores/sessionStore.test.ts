@@ -1,3 +1,4 @@
+// frontend/src/stores/sessionStore.test.ts
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useSessionStore, initialSessionState } from './sessionStore';
 

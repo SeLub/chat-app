@@ -1,3 +1,4 @@
+// frontend/src/features/questions/components/questions-panel.tsx
 import { useEffect, useMemo, useState } from 'react';
 import { ListChecks, MessageSquare } from 'lucide-react';
 import { useSessionStore } from '@/stores/sessionStore';

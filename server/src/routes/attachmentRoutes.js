@@ -1,4 +1,4 @@
-// src/routes/attachmentRoutes.js
+// server/src/routes/attachmentRoutes.js
 import { Router } from 'express';
 import fs from 'fs';
 import path from 'path';

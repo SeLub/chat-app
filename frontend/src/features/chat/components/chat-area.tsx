@@ -1,3 +1,4 @@
+// frontend/src/features/chat/components/chat-area.tsx
 import {
   Send,
   Paperclip,

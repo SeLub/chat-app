@@ -1,3 +1,4 @@
+// frontend/src/features/prompts/components/prompts-tab.tsx
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Settings2, ListChecks, Eye } from 'lucide-react';

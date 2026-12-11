@@ -1,4 +1,4 @@
-// src/services/metricsService.js
+// server/src/services/metricsService.js
 // Нормализация метрик производительности
 
 /**

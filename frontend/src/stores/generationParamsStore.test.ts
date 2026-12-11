@@ -1,3 +1,4 @@
+// frontend/src/stores/generationParamsStore.test.ts
 import { describe, it, expect, beforeEach } from 'vitest';
 import { useGenerationParamsStore } from './generationParamsStore';
 import { PRESETS } from '@/lib/generationParams';

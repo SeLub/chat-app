@@ -1,4 +1,4 @@
-// src/controllers/aiHelperController.js
+// server/src/controllers/aiHelperController.js
 import { createLogger } from '../utils/logger.js';
 import * as aiHelperRepo from '../db/aiHelperRepo.js';
 import path from 'path';

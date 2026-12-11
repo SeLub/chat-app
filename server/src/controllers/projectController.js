@@ -1,4 +1,4 @@
-// src/controllers/projectController.js — ТЗ Project mode A (§3.3–3.5, §10.7–10.8).
+// server/src/controllers/projectController.js — ТЗ Project mode A (§3.3–3.5, §10.7–10.8).
 //
 // Тонкий слой: projectService возвращает { status, body } — контроллер маппит
 // на res. Все проверки (CONTEXT_BASE_DIR, traversal, идемпотентность, лимиты)
@@ -75,7 +75,10 @@ export function sessionAttachmentsHandler(req, res) {
 
 export function listTopLevelDirsHandler(req, res) {
     try {
-        const { status, body } = projectService.listTopLevelDirs(req.params.id);
+        const parent = typeof req.query.parent === 'string' && req.query.parent !== ''
+            ? req.query.parent
+            : null;
+        const { status, body } = projectService.listTopLevelDirs(req.params.id, parent);
         return res.status(status).json(body);
     } catch (error) {
         console.error('Error in GET /api/projects/:id/top-level-dirs:', error);

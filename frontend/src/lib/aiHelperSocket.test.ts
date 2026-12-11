@@ -1,3 +1,4 @@
+// frontend/src/lib/aiHelperSocket.test.ts
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createAiHelperSocket, float32ToInt16Base64 } from './aiHelperSocket';
 

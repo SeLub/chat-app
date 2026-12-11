@@ -1,3 +1,4 @@
+// frontend/src/features/sessions/components/load-modal.tsx
 import { Search, Edit3, FolderOpen, MessageSquare, Loader2 } from 'lucide-react';
 import { useUIStore } from '@/stores/uiStore';
 import { useSessionStore } from '@/stores/sessionStore';

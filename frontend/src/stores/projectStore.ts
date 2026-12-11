@@ -1,3 +1,4 @@
+// frontend/src/stores/projectStore.ts
 import { create } from 'zustand';
 import { toast } from 'sonner';
 import { apiGateway, ApiError } from '@/lib/apiGateway';

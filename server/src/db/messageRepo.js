@@ -1,4 +1,4 @@
-// src/db/messageRepo.js
+// server/src/db/messageRepo.js
 import { getDb } from './init.js';
 import crypto from 'crypto';
 

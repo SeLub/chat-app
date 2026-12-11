@@ -1,4 +1,4 @@
-// src/server.js
+// server/src/server.js
 
 // env.js ДОЛЖЕН быть первым импортом: загружает .env от __dirname (не от cwd —
 // фикс после R.2) до импорта app.js, чьи модули читают process.env при импорте.

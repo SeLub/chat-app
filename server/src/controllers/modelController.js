@@ -1,4 +1,4 @@
-// src/controllers/modelController.js
+// server/src/controllers/modelController.js
 // Контроллер для работы с моделями
 
 import { createLogger } from '../utils/logger.js';

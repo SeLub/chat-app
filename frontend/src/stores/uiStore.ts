@@ -1,3 +1,4 @@
+// frontend/src/stores/uiStore.ts
 import { create } from 'zustand';
 import { toast } from 'sonner';
 import type { ToastMessage } from '@/types';

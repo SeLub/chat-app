@@ -1,4 +1,4 @@
-// src/middleware/providerMiddleware.js
+// server/src/middleware/providerMiddleware.js
 import { getProvider, getDefaultProviderName, listProviders } from '../providers/providerManager.js';
 import { createLogger } from '../utils/logger.js';
 

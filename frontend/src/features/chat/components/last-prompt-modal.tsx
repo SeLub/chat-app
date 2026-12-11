@@ -1,3 +1,4 @@
+// frontend/src/features/chat/components/last-prompt-modal.tsx
 import { useEffect, useMemo, useState } from 'react';
 import { Copy, Check, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';

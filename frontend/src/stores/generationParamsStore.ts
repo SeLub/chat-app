@@ -1,3 +1,4 @@
+// frontend/src/stores/generationParamsStore.ts
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { GenerationParams, GenerationParamKey, PresetName } from '@/lib/generationParams';

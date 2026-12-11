@@ -1,4 +1,4 @@
-// src/middleware/uploadMiddleware.js
+// server/src/middleware/uploadMiddleware.js
 // Middleware для загрузки файлов
 
 import multer from 'multer';

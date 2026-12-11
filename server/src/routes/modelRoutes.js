@@ -1,4 +1,4 @@
-// src/routes/modelRoutes.js
+// server/src/routes/modelRoutes.js
 import { Router } from 'express';
 import { getModelsHandler, showModelHandler } from '../controllers/modelController.js';
 import { providerMiddleware } from '../middleware/providerMiddleware.js';

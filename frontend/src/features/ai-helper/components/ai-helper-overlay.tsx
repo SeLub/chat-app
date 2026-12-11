@@ -1,3 +1,4 @@
+// frontend/src/features/ai-helper/components/ai-helper-overlay.tsx
 import { useRef, useState, useEffect } from 'react';
 import { useUIStore } from '@/stores/uiStore';
 import { useAiHelperStore } from '@/stores/aiHelperStore';

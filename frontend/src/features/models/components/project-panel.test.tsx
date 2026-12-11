@@ -1,3 +1,4 @@
+// frontend/src/features/models/components/project-panel.test.tsx
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';

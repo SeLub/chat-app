@@ -1,3 +1,4 @@
+// frontend/src/lib/vadManager.ts
 import { MicVAD } from '@ricky0123/vad-web';
 import type { RealTimeVADOptions } from '@ricky0123/vad-web';
 

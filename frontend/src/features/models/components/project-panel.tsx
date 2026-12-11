@@ -1,3 +1,4 @@
+// frontend/src/features/models/components/project-panel.tsx
 import { useEffect, useRef, useState } from 'react';
 import {
   Folder,

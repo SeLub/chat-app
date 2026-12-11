@@ -1,4 +1,4 @@
-// src/routes/projectRoutes.js — ТЗ Project mode A (§3.3–3.5).
+// server/src/routes/projectRoutes.js — ТЗ Project mode A (§3.3–3.5).
 //
 // POST   /api/projects              — регистрация/поиск проекта + привязка к сессии
 // GET    /api/projects/:id          — информация о проекте (восстановление CurrentProject в UI)

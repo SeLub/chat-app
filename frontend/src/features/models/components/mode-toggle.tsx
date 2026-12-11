@@ -1,3 +1,4 @@
+// frontend/src/features/models/components/mode-toggle.tsx
 import { FlaskConical, FolderTree } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { SessionMode } from '@/types';

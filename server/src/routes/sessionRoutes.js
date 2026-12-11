@@ -1,4 +1,4 @@
-// src/routes/sessionRoutes.js
+// server/src/routes/sessionRoutes.js
 import { Router } from 'express';
 import * as sessionService from '../services/sessionService.js';
 import { getContextConfig, updateContextConfig } from '../services/contextBuilder.js';

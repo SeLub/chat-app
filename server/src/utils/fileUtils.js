@@ -1,4 +1,4 @@
-// src/utils/fileUtils.js
+// server/src/utils/fileUtils.js
 // Утилиты для работы с файлами
 
 // NB: generateImageId удалён вместе с legacy image-потоком (финальное ТЗ) —

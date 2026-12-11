@@ -1,3 +1,4 @@
+// frontend/src/features/chat/components/generation-params-modal.tsx
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';

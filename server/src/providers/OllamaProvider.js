@@ -1,4 +1,4 @@
-// src/providers/OllamaProvider.js
+// server/src/providers/OllamaProvider.js
 //
 // P0.1: chat() — динамические generation params (temperature/top_p/top_k/
 // min_p/n_predict→num_predict/presence_penalty/repeat_penalty). Контракт:

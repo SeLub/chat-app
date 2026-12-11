@@ -1,4 +1,4 @@
-// src/providers/LlamaCppProvider.js
+// server/src/providers/LlamaCppProvider.js
 // Реализация провайдера llama.cpp
 //
 // P0.1: chat() — динамические generation params (temperature/top_p/top_k/

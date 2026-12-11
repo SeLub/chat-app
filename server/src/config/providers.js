@@ -1,4 +1,4 @@
-// src/config/providers.js
+// server/src/config/providers.js
 // Конфигурация провайдеров с fallback на дефолтные значения
 
 const config = {
